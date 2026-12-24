@@ -1,4 +1,3 @@
-# wake-up-nobita
 # Wake Up, Nobita! 😼
 
 A study buddy that catches you sleeping or scrolling, roasts you out loud and keeps the evidence.
