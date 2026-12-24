@@ -1959,7 +1959,7 @@ function phase(onBreak) {
   s.onBreak = onBreak;
   totalPhase = onBreak ? mins("rest", 5) : mins("work", 25);
   s.left = totalPhase;
-  s.state = ""; s.closedSince = null; s.faceSeen = performance.now(); s.phoneSeen = -1e9;
+  s.state = ""; s.closedSince = null; s.openSince = null; s.faceSeen = performance.now(); s.phoneSeen = -1e9;
   alarm(false); chime();
   $("cam").classList.remove("bad");
   $("status-pill").classList.remove("bad");
@@ -1999,6 +1999,10 @@ function snap(state) {
   $("wall").prepend(fig);
 }
 
+// Add ?debug to the URL to see the live eye score
+const DEBUG = location.search.includes("debug") ? document.body.appendChild(document.createElement("div")) : null;
+if (DEBUG) DEBUG.style.cssText = "position:fixed;bottom:8px;left:8px;z-index:999;background:#000;color:#fff;padding:4px 8px;font-size:14px";
+
 function tick() {
   const video = $("video");
   if (video.readyState < 2) return;
@@ -2016,14 +2020,35 @@ function tick() {
   const shapes = result.faceBlendshapes?.[0]?.categories;
   if (shapes) s.faceSeen = now;
   const score = name => shapes?.find(c => c.categoryName === name)?.score ?? 0;
-  const closed = score("eyeBlinkLeft") > 0.5 && score("eyeBlinkRight") > 0.5;
-  s.closedSince = closed ? (s.closedSince ?? now) : null;
+  const eyes = (score("eyeBlinkLeft") + score("eyeBlinkRight")) / 2;
+
+  // Learn what this person's open eyes look like (about 3 seconds)
+  if (s.limit === null) {
+    $("headline").textContent = "Calibrating…";
+    $("msg").textContent = "Look at the screen with your eyes open.";
+    if (shapes) { s.calStart ??= now; s.samples.push(eyes); }
+    else { s.calStart = null; s.samples = []; }
+    if (s.calStart !== null && now - s.calStart >= 3000) {
+      const sorted = [...s.samples].sort((a, b) => a - b);
+      s.limit = Math.min(sorted[Math.floor(sorted.length / 2)] + 0.25, 0.7);
+      s.state = "";
+    }
+    return;
+  }
+
+  // A brief flicker doesn't reset the sleep timer
+  if (shapes && eyes > s.limit) { s.closedSince ??= now; s.openSince = null; }
+  else {
+    s.openSince ??= now;
+    if (now - s.openSince >= 300) s.closedSince = null;
+  }
+  if (DEBUG) DEBUG.textContent = `eyes ${eyes.toFixed(2)} / limit ${s.limit.toFixed(2)}`;
 
   if (s.count++ % 4 === 0 && objects.detectForVideo(video, now).detections.length) s.phoneSeen = now;
 
   let state = now - s.phoneSeen < 1200 ? "phone"
     : now - s.faceSeen > 2000 ? "away"
-    : closed && now - s.closedSince > 2500 ? "asleep"
+    : s.closedSince !== null && now - s.closedSince > 2500 ? "asleep"
     : "focused";
   if (state === "away" && s.state === "asleep") state = "asleep";
 
@@ -2067,7 +2092,7 @@ async function start() {
     $("live-text").textContent = "LIVE";
     await load();
     const now = performance.now();
-    s = { last: now, faceSeen: now, phoneSeen: -1e9, count: 0, focus: 0, naps: 0, phones: 0, breaks: 0, rounds: 0, state: "" };
+    s = { last: now, faceSeen: now, phoneSeen: -1e9, count: 0, focus: 0, naps: 0, phones: 0, breaks: 0, rounds: 0, state: "", limit: null, samples: [], calStart: null, closedSince: null, openSince: null };
     updateReport();
     phase(false);
     timer = setInterval(tick, 120);
