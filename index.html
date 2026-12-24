@@ -1,0 +1,2111 @@
+<!doctype html>
+<html lang="en" data-theme="mint" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wake Up, Nobita! — Focus Workshop</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='14,26 12,8 26,18' fill='%235b9db8' stroke='%231e3d3a' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpolygon points='50,26 52,8 38,18' fill='%235b9db8' stroke='%231e3d3a' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='19' fill='%2378b2c9' stroke='%231e3d3a' stroke-width='2.5'/%3E%3Cellipse cx='32' cy='41' rx='11' ry='7.5' fill='%23f0dfc8' stroke='%231e3d3a' stroke-width='2'/%3E%3Cpolygon points='29,37 35,37 32,41' fill='%23c45c6b'/%3E%3Ccircle cx='24' cy='33' r='2.5' fill='%231e3d3a'/%3E%3Ccircle cx='40' cy='33' r='2.5' fill='%231e3d3a'/%3E%3Ccircle cx='23' cy='21' r='6.5' fill='%23e8c980' stroke='%231e3d3a' stroke-width='2'/%3E%3Ccircle cx='23' cy='21' r='3.5' fill='%23b5d9e8'/%3E%3Ccircle cx='41' cy='21' r='6.5' fill='%23e8c980' stroke='%231e3d3a' stroke-width='2'/%3E%3Ccircle cx='41' cy='21' r='3.5' fill='%23b5d9e8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root,
+[data-theme="mint"] {
+  --bg: #eef3f0;
+  --header-bg: #f8f9f5;
+  --card: #fafaf6;
+  --ink: #1e3b38;
+  --ink-muted: #466661;
+  --border: #2a4a46;
+  --border-soft: #bfd1ca;
+  --shadow: #2a4a46;
+  --bell-bg: #b8dce8;
+  --gadget-bg: #e3eef2;
+  --cam-badge: #cfe3eb;
+  --privacy-bg: #e4efe9;
+  --pip-bg: #dcebe3;
+  --pip-border: #3a7361;
+  --pip-ink: #2f6152;
+  --ok-bg: #dcebe3;
+  --ok-ink: #2f6152;
+  --bad-bg: #f2dde1;
+  --bad-ink: #9c384a;
+  --timer-bg: #e5f0ea;
+  --timer-border: #3a7361;
+  --timer-track: #d2e3da;
+  --timer-fill: #3e7a67;
+  --input-bg: #f2f5f2;
+  --seg-bg: #e7ede9;
+  --seg-active: #cee3d8;
+  --cta-bg: #e8a774;
+  --cta-ink: #1e3b38;
+  --snap-badge: #f0e1cf;
+  --cork-bg: #ede3d3;
+  --cork-border: #d6c8b0;
+  --polaroid-bg: #faf9f5;
+  --polaroid-border: #ccc0aa;
+  --polaroid-shadow: #d9ceba;
+  --tape-1: #e8cc90;
+  --tape-2: #b8d3e3;
+  --chart-badge: #d0e6da;
+  --row-alt: #eaf1ed;
+  --live-bg: #243f3c;
+  --live-ink: #f8f9f5;
+}
+
+[data-theme="midnight"] {
+  --bg: #0b1020;
+  --header-bg: #10172b;
+  --card: #151d36;
+  --ink: #e8eeff;
+  --ink-muted: #9eb0dc;
+  --border: #41558c;
+  --border-soft: #2e3d69;
+  --shadow: #050814;
+  --bell-bg: #2a3f7a;
+  --gadget-bg: #1c284a;
+  --cam-badge: #243666;
+  --privacy-bg: #1a2d36;
+  --pip-bg: #162a33;
+  --pip-border: #4fd1c5;
+  --pip-ink: #5eead4;
+  --ok-bg: #173634;
+  --ok-ink: #5eead4;
+  --bad-bg: #451d2b;
+  --bad-ink: #ff8fa3;
+  --timer-bg: #102032;
+  --timer-border: #4fd1c5;
+  --timer-track: #1f334a;
+  --timer-fill: #5eead4;
+  --input-bg: #0f1629;
+  --seg-bg: #0f1629;
+  --seg-active: #2a3f7a;
+  --cta-bg: #ffb86c;
+  --cta-ink: #10172b;
+  --snap-badge: #3b2d22;
+  --cork-bg: #1b2238;
+  --cork-border: #33406b;
+  --polaroid-bg: #222b47;
+  --polaroid-border: #435382;
+  --polaroid-shadow: #090d1a;
+  --tape-1: #eab308;
+  --tape-2: #60a5fa;
+  --chart-badge: #1b3a3a;
+  --row-alt: #1b2544;
+  --live-bg: #0b1020;
+  --live-ink: #e8eeff;
+}
+
+[data-theme="ocean"] {
+  --bg: #eaf5fc;
+  --header-bg: #f7fcff;
+  --card: #ffffff;
+  --ink: #0b3246;
+  --ink-muted: #2e607a;
+  --border: #0b3246;
+  --border-soft: #aacbe0;
+  --shadow: #0b3246;
+  --bell-bg: #7dd3fc;
+  --gadget-bg: #d9f1fe;
+  --cam-badge: #bae6fd;
+  --privacy-bg: #dff2fc;
+  --pip-bg: #d2effd;
+  --pip-border: #0369a1;
+  --pip-ink: #0369a1;
+  --ok-bg: #d2effd;
+  --ok-ink: #0369a1;
+  --bad-bg: #ffe0e4;
+  --bad-ink: #be2642;
+  --timer-bg: #e3f4fe;
+  --timer-border: #0369a1;
+  --timer-track: #cae9fc;
+  --timer-fill: #0284c7;
+  --input-bg: #f2f9fd;
+  --seg-bg: #e8f3fa;
+  --seg-active: #bae6fd;
+  --cta-bg: #38bdf8;
+  --cta-ink: #0b3246;
+  --snap-badge: #d9ecfa;
+  --cork-bg: #dcedf7;
+  --cork-border: #b3d0e3;
+  --polaroid-bg: #ffffff;
+  --polaroid-border: #9ec0d6;
+  --polaroid-shadow: #b8d3e6;
+  --tape-1: #7dd3fc;
+  --tape-2: #fde047;
+  --chart-badge: #bae6fd;
+  --row-alt: #ebf6fc;
+  --live-bg: #0b3246;
+  --live-ink: #ffffff;
+}
+
+[data-theme="forest"] {
+  --bg: #edf3ec;
+  --header-bg: #f9fbf7;
+  --card: #fdfef9;
+  --ink: #1a3523;
+  --ink-muted: #3f6349;
+  --border: #1a3523;
+  --border-soft: #b2cbb8;
+  --shadow: #1a3523;
+  --bell-bg: #9fd8a6;
+  --gadget-bg: #dfefe1;
+  --cam-badge: #c8e6cb;
+  --privacy-bg: #e2efe2;
+  --pip-bg: #d3e9d5;
+  --pip-border: #2c6e42;
+  --pip-ink: #2c6e42;
+  --ok-bg: #d3e9d5;
+  --ok-ink: #2c6e42;
+  --bad-bg: #fbe0e2;
+  --bad-ink: #a9283b;
+  --timer-bg: #e4f2e5;
+  --timer-border: #2c6e42;
+  --timer-track: #cde4cf;
+  --timer-fill: #2f7d4a;
+  --input-bg: #f4f8f3;
+  --seg-bg: #e9f1e8;
+  --seg-active: #c4e3c7;
+  --cta-bg: #e5a94c;
+  --cta-ink: #1a3523;
+  --snap-badge: #ebe4cc;
+  --cork-bg: #e6e8d5;
+  --cork-border: #c9ccb0;
+  --polaroid-bg: #fffef9;
+  --polaroid-border: #b8bd9e;
+  --polaroid-shadow: #cccfb6;
+  --tape-1: #d4c47e;
+  --tape-2: #9fd8a6;
+  --chart-badge: #c8e6cb;
+  --row-alt: #edf5ec;
+  --live-bg: #1a3523;
+  --live-ink: #ffffff;
+}
+
+[data-theme="sand"] {
+  --bg: #fbf4e2;
+  --header-bg: #fffdf5;
+  --card: #fffef8;
+  --ink: #473314;
+  --ink-muted: #755b30;
+  --border: #473314;
+  --border-soft: #dbc79c;
+  --shadow: #473314;
+  --bell-bg: #f9d976;
+  --gadget-bg: #faecc3;
+  --cam-badge: #f8e2a0;
+  --privacy-bg: #f6ecd1;
+  --pip-bg: #f9ecc4;
+  --pip-border: #9a6c14;
+  --pip-ink: #8a5e0d;
+  --ok-bg: #f9ecc4;
+  --ok-ink: #8a5e0d;
+  --bad-bg: #fce0dd;
+  --bad-ink: #a82e2b;
+  --timer-bg: #fdf4d9;
+  --timer-border: #9a6c14;
+  --timer-track: #f2e1b3;
+  --timer-fill: #c28818;
+  --input-bg: #fcf8eb;
+  --seg-bg: #f5edd6;
+  --seg-active: #f7d97e;
+  --cta-bg: #f5b942;
+  --cta-ink: #473314;
+  --snap-badge: #f6e0b3;
+  --cork-bg: #f1e3c0;
+  --cork-border: #d8c290;
+  --polaroid-bg: #fffef9;
+  --polaroid-border: #cfb784;
+  --polaroid-shadow: #decba2;
+  --tape-1: #f9d976;
+  --tape-2: #e5a776;
+  --chart-badge: #f7e29e;
+  --row-alt: #f9f1dc;
+  --live-bg: #473314;
+  --live-ink: #fffdf5;
+}
+
+[data-theme="rust"] {
+  --bg: #faf0ec;
+  --header-bg: #fffaf7;
+  --card: #fffcfb;
+  --ink: #4a2018;
+  --ink-muted: #7a453a;
+  --border: #4a2018;
+  --border-soft: #dfb9ae;
+  --shadow: #4a2018;
+  --bell-bg: #f4a28c;
+  --gadget-bg: #f8dfd7;
+  --cam-badge: #f7cec2;
+  --privacy-bg: #f6e4de;
+  --pip-bg: #f9ddd3;
+  --pip-border: #b33f26;
+  --pip-ink: #a3341d;
+  --ok-bg: #f9ddd3;
+  --ok-ink: #a3341d;
+  --bad-bg: #ffd2d8;
+  --bad-ink: #9c1c31;
+  --timer-bg: #fbe8e2;
+  --timer-border: #b33f26;
+  --timer-track: #f0d0c6;
+  --timer-fill: #c94c31;
+  --input-bg: #fcf4f1;
+  --seg-bg: #f5e5df;
+  --seg-active: #f4bba8;
+  --cta-bg: #e86f4c;
+  --cta-ink: #fffaf7;
+  --snap-badge: #f7d5c3;
+  --cork-bg: #efddd4;
+  --cork-border: #d6b6a8;
+  --polaroid-bg: #fffdf9;
+  --polaroid-border: #cfa999;
+  --polaroid-shadow: #dec0b3;
+  --tape-1: #f4a28c;
+  --tape-2: #e9c46a;
+  --chart-badge: #f6cfc2;
+  --row-alt: #f8ebe6;
+  --live-bg: #4a2018;
+  --live-ink: #fffaf7;
+}
+
+[data-theme="midnight"][data-mode="light"] {
+  --bg: #e8ecf8;
+  --header-bg: #f4f6fc;
+  --card: #fafbff;
+  --ink: #1a2342;
+  --ink-muted: #4a5985;
+  --border: #2a3763;
+  --border-soft: #bcc6e3;
+  --shadow: #2a3763;
+  --bell-bg: #b8c7f0;
+  --gadget-bg: #e2e8f8;
+  --cam-badge: #cdd8f5;
+  --privacy-bg: #e6ebf8;
+  --pip-bg: #dde4f7;
+  --pip-border: #435799;
+  --pip-ink: #344785;
+  --ok-bg: #dde4f7;
+  --ok-ink: #344785;
+  --bad-bg: #f5dde2;
+  --bad-ink: #9c3348;
+  --timer-bg: #e6ecfa;
+  --timer-border: #435799;
+  --timer-track: #d0d9f0;
+  --timer-fill: #475da8;
+  --input-bg: #f2f4fa;
+  --seg-bg: #e8ecf7;
+  --seg-active: #cbd5f0;
+  --cta-bg: #e0a475;
+  --cta-ink: #1a2342;
+  --snap-badge: #e6e3f0;
+  --cork-bg: #e4e6f0;
+  --cork-border: #c5cbe0;
+  --polaroid-bg: #fafbff;
+  --polaroid-border: #c2c8db;
+  --polaroid-shadow: #ced4e8;
+  --tape-1: #e0c98d;
+  --tape-2: #a8c0e8;
+  --chart-badge: #d3dcf5;
+  --row-alt: #edf0f8;
+  --live-bg: #1a2342;
+  --live-ink: #f4f6fc;
+}
+
+/* Dark mode variants for every theme */
+[data-theme="mint"][data-mode="dark"] {
+  --bg: #0c1715;
+  --header-bg: #11211e;
+  --card: #162a26;
+  --ink: #e4f5ef;
+  --ink-muted: #91bfb3;
+  --border: #3a7568;
+  --border-soft: #285249;
+  --shadow: #060d0b;
+  --bell-bg: #1f5c6e;
+  --gadget-bg: #1a3330;
+  --cam-badge: #1e4240;
+  --privacy-bg: #17332b;
+  --pip-bg: #15322b;
+  --pip-border: #3da88b;
+  --pip-ink: #6ee7c8;
+  --ok-bg: #173830;
+  --ok-ink: #6ee7c8;
+  --bad-bg: #451c27;
+  --bad-ink: #ff8fa3;
+  --timer-bg: #122923;
+  --timer-border: #3da88b;
+  --timer-track: #1f4239;
+  --timer-fill: #4fd1ae;
+  --input-bg: #0f1f1c;
+  --seg-bg: #0f1f1c;
+  --seg-active: #24574a;
+  --cta-bg: #ffab62;
+  --cta-ink: #10211d;
+  --snap-badge: #3b2d1f;
+  --cork-bg: #232018;
+  --cork-border: #473e2c;
+  --polaroid-bg: #22302c;
+  --polaroid-border: #435c55;
+  --polaroid-shadow: #080f0d;
+  --tape-1: #eab308;
+  --tape-2: #60a5fa;
+  --chart-badge: #1c473b;
+  --row-alt: #1b332e;
+  --live-bg: #0a1412;
+  --live-ink: #e4f5ef;
+}
+
+[data-theme="ocean"][data-mode="dark"] {
+  --bg: #07141f;
+  --header-bg: #0c1f2e;
+  --card: #10283b;
+  --ink: #e2f3ff;
+  --ink-muted: #8ec1df;
+  --border: #2f6c94;
+  --border-soft: #1f4c6b;
+  --shadow: #040b12;
+  --bell-bg: #164e73;
+  --gadget-bg: #143652;
+  --cam-badge: #174161;
+  --privacy-bg: #12334a;
+  --pip-bg: #10324a;
+  --pip-border: #38bdf8;
+  --pip-ink: #7dd3fc;
+  --ok-bg: #133b57;
+  --ok-ink: #7dd3fc;
+  --bad-bg: #451c29;
+  --bad-ink: #ff8fa3;
+  --timer-bg: #0d273b;
+  --timer-border: #38bdf8;
+  --timer-track: #1b4361;
+  --timer-fill: #38bdf8;
+  --input-bg: #0a1d2b;
+  --seg-bg: #0a1d2b;
+  --seg-active: #1c537a;
+  --cta-bg: #38bdf8;
+  --cta-ink: #07141f;
+  --snap-badge: #1c3a4f;
+  --cork-bg: #132533;
+  --cork-border: #294c66;
+  --polaroid-bg: #193142;
+  --polaroid-border: #376180;
+  --polaroid-shadow: #050d14;
+  --tape-1: #38bdf8;
+  --tape-2: #facc15;
+  --chart-badge: #15405e;
+  --row-alt: #14324a;
+  --live-bg: #07141f;
+  --live-ink: #e2f3ff;
+}
+
+[data-theme="forest"][data-mode="dark"] {
+  --bg: #0d1610;
+  --header-bg: #132117;
+  --card: #182b1e;
+  --ink: #e6f2e8;
+  --ink-muted: #98b89f;
+  --border: #406e4d;
+  --border-soft: #2b4d34;
+  --shadow: #060b08;
+  --bell-bg: #2a5736;
+  --gadget-bg: #1f3b26;
+  --cam-badge: #24452c;
+  --privacy-bg: #1c3623;
+  --pip-bg: #1b3622;
+  --pip-border: #5da672;
+  --pip-ink: #8fd4a2;
+  --ok-bg: #1e3d26;
+  --ok-ink: #8fd4a2;
+  --bad-bg: #451c22;
+  --bad-ink: #ff8f9c;
+  --timer-bg: #142b1b;
+  --timer-border: #5da672;
+  --timer-track: #24472e;
+  --timer-fill: #66b87d;
+  --input-bg: #101f15;
+  --seg-bg: #101f15;
+  --seg-active: #2a5736;
+  --cta-bg: #e5a94c;
+  --cta-ink: #121f16;
+  --snap-badge: #383321;
+  --cork-bg: #232418;
+  --cork-border: #45472f;
+  --polaroid-bg: #233327;
+  --polaroid-border: #46614d;
+  --polaroid-shadow: #080f0a;
+  --tape-1: #d4c47e;
+  --tape-2: #66b87d;
+  --chart-badge: #22472c;
+  --row-alt: #1f3626;
+  --live-bg: #0b140e;
+  --live-ink: #e6f2e8;
+}
+
+[data-theme="sand"][data-mode="dark"] {
+  --bg: #18130a;
+  --header-bg: #221b0e;
+  --card: #2b2212;
+  --ink: #faf0d7;
+  --ink-muted: #c7b07f;
+  --border: #7d6230;
+  --border-soft: #57431f;
+  --shadow: #0d0a05;
+  --bell-bg: #6b501d;
+  --gadget-bg: #3b2e16;
+  --cam-badge: #4a391b;
+  --privacy-bg: #332814;
+  --pip-bg: #362912;
+  --pip-border: #d9a438;
+  --pip-ink: #f7c95e;
+  --ok-bg: #3b2e15;
+  --ok-ink: #f7c95e;
+  --bad-bg: #451e1e;
+  --bad-ink: #ff9c94;
+  --timer-bg: #261d0d;
+  --timer-border: #d9a438;
+  --timer-track: #473617;
+  --timer-fill: #f5b942;
+  --input-bg: #1d160b;
+  --seg-bg: #1d160b;
+  --seg-active: #5e4619;
+  --cta-bg: #f5b942;
+  --cta-ink: #241908;
+  --snap-badge: #4a371b;
+  --cork-bg: #2e2412;
+  --cork-border: #594624;
+  --polaroid-bg: #362b17;
+  --polaroid-border: #6b552c;
+  --polaroid-shadow: #120e07;
+  --tape-1: #f5b942;
+  --tape-2: #e5a776;
+  --chart-badge: #453517;
+  --row-alt: #332916;
+  --live-bg: #140f08;
+  --live-ink: #faf0d7;
+}
+
+[data-theme="rust"][data-mode="dark"] {
+  --bg: #1a0f0c;
+  --header-bg: #241511;
+  --card: #2e1b16;
+  --ink: #fcebe6;
+  --ink-muted: #d19f92;
+  --border: #8c4738;
+  --border-soft: #613025;
+  --shadow: #0d0705;
+  --bell-bg: #6e2e21;
+  --gadget-bg: #3d211a;
+  --cam-badge: #4d2920;
+  --privacy-bg: #381e18;
+  --pip-bg: #3a1f18;
+  --pip-border: #e06c50;
+  --pip-ink: #f79b83;
+  --ok-bg: #402119;
+  --ok-ink: #f79b83;
+  --bad-bg: #4d1724;
+  --bad-ink: #ff8fa3;
+  --timer-bg: #291612;
+  --timer-border: #e06c50;
+  --timer-track: #4d2a21;
+  --timer-fill: #e86f4c;
+  --input-bg: #1f120e;
+  --seg-bg: #1f120e;
+  --seg-active: #692d20;
+  --cta-bg: #e86f4c;
+  --cta-ink: #1f0e0a;
+  --snap-badge: #4d281f;
+  --cork-bg: #331e19;
+  --cork-border: #5e372d;
+  --polaroid-bg: #3b221c;
+  --polaroid-border: #734337;
+  --polaroid-shadow: #120907;
+  --tape-1: #e06c50;
+  --tape-2: #e9c46a;
+  --chart-badge: #4a261d;
+  --row-alt: #38211b;
+  --live-bg: #140b08;
+  --live-ink: #fcebe6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mono {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Header */
+.app-header {
+  background: var(--header-bg);
+  padding: 14px 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1.5px solid var(--border-soft);
+}
+.app-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pocket-bell {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--bell-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 2px 0 var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pocket-bell img {
+  width: 22px;
+  height: 22px;
+  transform: rotate(10deg);
+}
+.app-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--seg-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 99px;
+  padding: 3px;
+}
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.theme-btn:hover { background: var(--card); }
+.theme-btn.active {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 0 1px 0 var(--shadow);
+}
+.theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+.privacy-pill {
+  background: var(--privacy-bg);
+  border-radius: 99px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.privacy-pill img { width: 13px; height: 13px; }
+
+/* Main container */
+.workshop {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 29px 52px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Intro */
+.workshop-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.workshop-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 320px;
+}
+.workshop-edition {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.workshop-edition img { width: 15px; height: 15px; }
+.workshop-heading {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+.workshop-sub {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink-muted);
+}
+.gadget-id {
+  background: var(--gadget-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 3px 0 var(--shadow);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+.gadget-id img { width: 24px; height: 24px; }
+.gadget-label-top {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+.gadget-label-bot {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* Layout grids */
+.study-station,
+.session-history {
+  display: grid;
+  grid-template-columns: minmax(0, 720fr) minmax(0, 512fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.card-sm {
+  border-radius: 22px;
+  box-shadow: 0 4px 0 var(--shadow);
+  gap: 10px;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon-badge img { width: 17px; height: 17px; }
+.icon-badge.cam { background: var(--cam-badge); }
+.icon-badge.snap { background: var(--snap-badge); }
+.icon-badge.chart { background: var(--chart-badge); }
+.card-title {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.card-meta {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+/* Status pills */
+.status-pill {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-radius: 99px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-pill.bad {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+.status-pill img { width: 13px; height: 13px; }
+
+/* Webcam gadget */
+.webcam-scene {
+  position: relative;
+  border: 2px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 685 / 389;
+  background: #0d2120;
+  transition: border-color 0.2s ease;
+}
+.webcam-scene.bad { border-color: var(--bad-ink); }
+.webcam-scene img.placeholder,
+.webcam-scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.webcam-scene video {
+  transform: scaleX(-1);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.webcam-scene.live video { opacity: 1; }
+.webcam-scene.live img.placeholder { opacity: 0; }
+.viewfinder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.live-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--live-bg);
+  color: var(--live-ink);
+  border-radius: 99px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 2;
+}
+.live-badge img { width: 13px; height: 13px; }
+.detect-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+}
+.camera-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.local-processing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.local-processing img { width: 15px; height: 15px; }
+
+/* Right column */
+.right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Pip status & inventor room */
+.pip-card {
+  background: var(--pip-bg);
+  border: 1.5px solid var(--pip-border);
+  border-radius: 22px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pip-room {
+  width: 148px;
+  height: 148px;
+  border-radius: 16px;
+  border: 1.5px solid var(--pip-border);
+  background: linear-gradient(180deg, var(--card) 0%, var(--pip-bg) 72%, var(--seg-bg) 72%, var(--seg-bg) 100%);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+.pip-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pip-svg .prop { display: none; }
+.pip-svg .pip-mouth-talk { display: none; }
+.pip-svg .pip-eyebrow-glare { opacity: 0; }
+.pip-svg .pip-spikes { transform-origin: 95px 76px; transition: transform 0.22s ease; }
+.pip-svg .pip-body { transform-origin: 90px 132px; }
+.pip-svg .pip-arm-l { transform-origin: 64px 104px; }
+.pip-svg .pip-arm-r { transform-origin: 116px 104px; }
+.pip-svg .pip-head { transform-origin: 90px 88px; }
+.pip-svg .pip-point { display: none; }
+.pip-svg .pip-arms-cross { display: none; }
+
+/* Activity props visibility */
+.pip-room[data-pip-state="water"] .prop-water { display: block; }
+.pip-room[data-pip-state="pushup"] .prop-pushup { display: block; }
+.pip-room[data-pip-state="dumbbell"] .prop-dumbbell { display: block; }
+.pip-room[data-pip-state="read"] .prop-read { display: block; }
+.pip-room[data-pip-state="coffee"] .prop-coffee { display: block; }
+.pip-room[data-pip-state="asleep"] .prop-bell,
+.pip-room[data-pip-state="asleep"] .pip-point { display: block; }
+.pip-room[data-pip-state="phone"] .pip-arms-cross,
+.pip-room[data-pip-state="phone"] .pip-point { display: block; }
+.pip-room[data-pip-state="away"] .prop-glass { display: block; }
+
+/* Caught states: puffed spikes & glaring */
+.pip-room[data-pip-state="asleep"] .pip-spikes,
+.pip-room[data-pip-state="phone"] .pip-spikes {
+  transform: scale(1.14);
+}
+.pip-room[data-pip-state="phone"] .pip-eyebrow-glare,
+.pip-room[data-pip-state="asleep"] .pip-eyebrow-glare {
+  opacity: 1;
+}
+
+/* Mouth animation while speaking */
+.pip-room.talking .pip-mouth-idle { display: none; }
+.pip-room.talking .pip-mouth-talk {
+  display: block;
+  transform-origin: 86px 96px;
+  animation: pip-talk 0.22s ease-in-out infinite alternate;
+}
+
+/* State animations */
+.pip-room[data-pip-state="wave"] .pip-arm-l {
+  animation: pip-wave 0.7s ease-in-out infinite alternate;
+}
+.pip-room[data-pip-state="water"] .pip-arm-l {
+  animation: pip-pour 1.4s ease-in-out infinite alternate;
+}
+.pip-room[data-pip-state="water"] .water-drop {
+  animation: pip-drop 0.9s linear infinite;
+}
+.pip-room[data-pip-state="pushup"] .pip-body {
+  animation: pip-pushup 1.1s ease-in-out infinite;
+}
+.pip-room[data-pip-state="dumbbell"] .pip-arm-l,
+.pip-room[data-pip-state="dumbbell"] .pip-arm-r {
+  animation: pip-curl 0.9s ease-in-out infinite alternate;
+}
+.pip-room[data-pip-state="read"] .pip-head {
+  animation: pip-read 2.4s ease-in-out infinite;
+}
+.pip-room[data-pip-state="coffee"] .pip-arm-r {
+  animation: pip-sip 2s ease-in-out infinite;
+}
+.pip-room[data-pip-state="coffee"] .steam {
+  animation: pip-steam 1.8s ease-out infinite;
+}
+.pip-room[data-pip-state="asleep"] .prop-bell {
+  transform-origin: 42px 92px;
+  animation: pip-ring 0.16s ease-in-out infinite alternate;
+}
+.pip-room[data-pip-state="asleep"] .pip-body,
+.pip-room[data-pip-state="phone"] .pip-body {
+  animation: pip-alert 0.35s ease-in-out infinite alternate;
+}
+.pip-room[data-pip-state="away"] .pip-head {
+  animation: pip-look 2.2s ease-in-out infinite;
+}
+.pip-room[data-pip-state="away"] .prop-glass {
+  transform-origin: 54px 100px;
+  animation: pip-search 2.2s ease-in-out infinite;
+}
+
+@keyframes pip-wave { from { transform: rotate(-18deg); } to { transform: rotate(28deg); } }
+@keyframes pip-pour { from { transform: rotate(-6deg); } to { transform: rotate(18deg); } }
+@keyframes pip-drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
+@keyframes pip-pushup { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
+@keyframes pip-curl { from { transform: rotate(8deg); } to { transform: rotate(-34deg); } }
+@keyframes pip-read { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes pip-sip { 0%, 100% { transform: rotate(0deg); } 45%, 65% { transform: rotate(-28deg); } }
+@keyframes pip-steam { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-14px); opacity: 0; } }
+@keyframes pip-ring { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@keyframes pip-alert { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes pip-look { 0%, 100% { transform: translateX(-4px) rotate(-5deg); } 50% { transform: translateX(4px) rotate(5deg); } }
+@keyframes pip-search { 0%, 100% { transform: translate(-4px, 0) rotate(-10deg); } 50% { transform: translate(6px, -4px) rotate(10deg); } }
+@keyframes pip-talk { from { transform: scaleY(0.45); } to { transform: scaleY(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pip-room *, .pip-room *::before, .pip-room *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.pip-message {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.voice-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--pip-ink);
+}
+.voice-status img { width: 14px; height: 14px; }
+.speech-bubble {
+  background: var(--card);
+  border: 1.5px solid var(--pip-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.speech-headline {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.speech-sub {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+/* Focus timer */
+.timer-card {
+  border-radius: 22px;
+  padding: 17px;
+  gap: 10px;
+}
+.timer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.timer-title img { width: 17px; height: 17px; }
+.countdown-box {
+  background: var(--timer-bg);
+  border: 1.5px solid var(--timer-border);
+  border-radius: 15px;
+  padding: 9px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+#time {
+  font-size: 65px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--pip-ink);
+  font-variant-numeric: tabular-nums;
+}
+#label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pip-ink);
+}
+.timer-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--timer-track);
+  overflow: hidden;
+  margin-top: 2px;
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--timer-fill);
+  transition: width 0.25s linear;
+}
+.session-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.setting-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.input-wrap {
+  background: var(--input-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.input-wrap input {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  width: 100%;
+  outline: none;
+  padding: 0;
+}
+.input-wrap span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.sound-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sound-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.sound-label img { width: 15px; height: 15px; }
+.sound-options {
+  background: var(--seg-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 9px;
+  padding: 2px;
+  display: inline-flex;
+  gap: 2px;
+}
+.sound-btn {
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.sound-btn.active {
+  background: var(--seg-active);
+  border-color: var(--border);
+}
+#btn {
+  width: 100%;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 3px 0 var(--shadow);
+  border-radius: 11px;
+  padding: 9px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+#btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 0 var(--shadow); }
+#btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+#btn:disabled { opacity: 0.6; cursor: not-allowed; }
+#btn img { width: 17px; height: 17px; }
+
+/* Wall of Shame */
+.corkboard {
+  background: var(--cork-bg);
+  border: 1.5px solid var(--cork-border);
+  border-radius: 14px;
+  padding: 16px 16px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+.polaroid {
+  margin: 0;
+  position: relative;
+  background: var(--polaroid-bg);
+  border: 1.5px solid var(--polaroid-border);
+  box-shadow: 0 2px 0 var(--polaroid-shadow);
+  border-radius: 5px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: rotate(-3deg);
+}
+.polaroid:nth-child(3n+2) { transform: rotate(3deg); }
+.polaroid:nth-child(3n+3) { transform: rotate(-2deg); }
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--tape-1);
+  opacity: 0.92;
+}
+.polaroid:nth-child(even)::before { background: var(--tape-2); }
+.polaroid img {
+  width: 100%;
+  height: 83px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+.polaroid figcaption {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.polaroid .snap-time {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+/* Report card */
+.metrics {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  background: var(--card);
+  font-size: 13px;
+}
+.metric-row:nth-child(odd) { background: var(--row-alt); }
+.metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.metric-label img { width: 14px; height: 14px; }
+.metric-value {
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* Footer */
+.workshop-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 9px;
+  color: var(--ink-muted);
+}
+.footer-sig {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.footer-sig img { width: 13px; height: 13px; }
+
+/* Dark mode subtle icon brightness tweak for monochrome SVGs */
+[data-mode="dark"] .ico-adapt,
+[data-theme="midnight"] .ico-adapt {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 99px;
+  background: var(--seg-bg);
+  border: 1.5px solid var(--border-soft);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.mode-toggle:hover {
+  background: var(--card);
+  border-color: var(--border);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .app-header { padding: 14px 24px; }
+  .workshop { padding: 20px 24px 32px; }
+  .study-station,
+  .session-history { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .corkboard { grid-template-columns: 1fr; }
+  .pip-card { flex-direction: column; text-align: center; }
+  .voice-status { justify-content: center; }
+  .theme-btn span.name { display: none; }
+}
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-identity">
+      <div class="pocket-bell">
+        <img src="assets/e413bf7250c4ceee.svg" alt="" width="22" height="22">
+      </div>
+      <h1 class="app-title">Wake Up, Nobita!</h1>
+    </div>
+
+    <div class="header-right">
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn active" data-set-theme="mint" title="Mint (Default)">
+          <span class="theme-dot" style="background:#8edcfc"></span><span class="name">Mint</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="midnight" title="Dark - Midnight">
+          <span class="theme-dot" style="background:#151d36"></span><span class="name">Midnight</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="ocean" title="Blue - Ocean">
+          <span class="theme-dot" style="background:#38bdf8"></span><span class="name">Ocean</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="forest" title="Green - Forest">
+          <span class="theme-dot" style="background:#4a9d63"></span><span class="name">Forest</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="sand" title="Yellow - Sand">
+          <span class="theme-dot" style="background:#f5b942"></span><span class="name">Sand</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="rust" title="Red - Rust">
+          <span class="theme-dot" style="background:#e06c50"></span><span class="name">Rust</span>
+        </button>
+      </div>
+
+      <button type="button" id="mode-toggle" class="mode-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+
+      <div class="privacy-pill">
+        <img class="ico-adapt" src="assets/d386d07e1f519c52.svg" alt="" width="13" height="13">
+        <span>Your video stays on your device</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workshop">
+    <section class="workshop-intro">
+      <div class="workshop-title-wrap">
+        <div class="workshop-edition mono">
+          <img class="ico-adapt" src="assets/22882d4da5ce263c.svg" alt="" width="15" height="15">
+          <span>Pip’s Study Workshop</span>
+        </div>
+        <h2 class="workshop-heading">Your focus workshop</h2>
+        <p class="workshop-sub">A little focus, a little roast. Let’s get to work.</p>
+      </div>
+
+      <div class="gadget-id">
+        <img class="ico-adapt" src="assets/e249b36baa3198be.svg" alt="" width="24" height="24">
+        <div>
+          <div class="gadget-label-top mono">Pocket Gadget</div>
+          <div class="gadget-label-bot">No. 01 / Focus cam</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="study-station">
+      <!-- Webcam gadget -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="icon-badge cam">
+              <img class="ico-adapt" src="assets/7b33c64c0e230631.svg" alt="" width="17" height="17">
+            </div>
+            <h3 class="card-title">Webcam</h3>
+          </div>
+          <div id="status-pill" class="status-pill">
+            <img src="assets/87c308c42f24ab44.svg" alt="" width="13" height="13">
+            <span id="status-text">Focused</span>
+          </div>
+        </div>
+
+        <div id="cam" class="webcam-scene">
+          <img class="placeholder" src="assets/5fce4d1dbcc1c051.png" alt="Study desk preview">
+          <video id="video" autoplay muted playsinline></video>
+          <img class="viewfinder" src="assets/3e7c3d90c0253b6e.svg" alt="">
+          <div class="live-badge">
+            <img src="assets/3805c93464ef8dce.svg" alt="" width="13" height="13">
+            <span id="live-text">READY</span>
+          </div>
+          <div id="detect-pill" class="status-pill detect-badge">
+            <img src="assets/87c308c42f24ab44.svg" alt="" width="13" height="13">
+            <span id="detect-text">Camera idle</span>
+          </div>
+        </div>
+
+        <div class="camera-readout">
+          <div class="local-processing">
+            <img class="ico-adapt" src="assets/6c8d4d54b02b0be0.svg" alt="" width="15" height="15">
+            <span>On-device detection</span>
+          </div>
+          <span class="mono" style="font-size:10px">CAM / 01</span>
+        </div>
+      </article>
+
+      <!-- Pip & Timer column -->
+      <div class="right-col">
+        <article class="pip-card">
+          <div id="pip-room" class="pip-room" data-pip-state="wave" aria-label="Pip the robot cat in his study room">
+            <svg id="pip-svg" class="pip-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+              <!-- Room shelf & tiny background details -->
+              <rect x="12" y="34" width="46" height="5" rx="2.5" fill="var(--border-soft)"/>
+              <rect x="18" y="20" width="9" height="14" rx="2" fill="var(--cta-bg)" opacity="0.8"/>
+              <rect x="30" y="24" width="12" height="10" rx="2" fill="var(--bell-bg)" opacity="0.8"/>
+              <rect x="132" y="102" width="34" height="32" rx="4" fill="var(--border-soft)" opacity="0.5"/>
+              <!-- Floor plant (shown while watering) -->
+              <g class="prop prop-water">
+                <rect x="16" y="128" width="24" height="18" rx="4" fill="#d97745" stroke="#103a37" stroke-width="2"/>
+                <path d="M28 128 V112 M28 120 C20 118 18 110 24 108 M28 116 C36 114 38 106 32 104" stroke="#247b60" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle class="water-drop" cx="38" cy="100" r="2.5" fill="#38bdf8"/>
+                <circle class="water-drop" cx="33" cy="104" r="2" fill="#38bdf8" style="animation-delay:0.3s"/>
+              </g>
+              <!-- Floor mat (push-ups) -->
+              <rect class="prop prop-pushup" x="34" y="140" width="112" height="8" rx="4" fill="#247b60" opacity="0.65"/>
+
+              <!-- Pip Body -->
+              <g class="pip-body">
+                <!-- Cat Tail (fluffs when caught) -->
+                <g class="pip-spikes">
+                  <path d="M116 126 Q146 122 146 96 Q146 84 136 86" fill="none" stroke="#1e3d3a" stroke-width="11" stroke-linecap="round"/>
+                  <path d="M116 126 Q146 122 146 96 Q146 84 136 86" fill="none" stroke="#5b9db8" stroke-width="6.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Feet / Boots -->
+                <rect x="64" y="132" width="22" height="14" rx="7" fill="#e0a475" stroke="#1e3d3a" stroke-width="2.5"/>
+                <rect x="96" y="132" width="22" height="14" rx="7" fill="#e0a475" stroke="#1e3d3a" stroke-width="2.5"/>
+
+                <!-- Torso -->
+                <rect x="60" y="96" width="60" height="42" rx="18" fill="#78b2c9" stroke="#1e3d3a" stroke-width="2.8"/>
+                <rect x="73" y="103" width="34" height="22" rx="9" fill="#dcebf0" stroke="#1e3d3a" stroke-width="2"/>
+
+                <!-- Tool belt -->
+                <rect x="59" y="118" width="62" height="9" rx="4" fill="#c97a36" stroke="#103a37" stroke-width="2.2"/>
+                <rect x="83" y="116" width="14" height="13" rx="3" fill="#ffd481" stroke="#103a37" stroke-width="2"/>
+                <circle cx="70" cy="122.5" r="2" fill="#ffd481"/>
+                <circle cx="110" cy="122.5" r="2" fill="#ffd481"/>
+
+                <!-- Left Arm -->
+                <g class="pip-arm-l">
+                  <rect x="44" y="98" width="18" height="12" rx="6" fill="#52c4eb" stroke="#103a37" stroke-width="2.4"/>
+                  <!-- Watering can -->
+                  <g class="prop prop-water">
+                    <rect x="26" y="88" width="20" height="16" rx="4" fill="#ffab62" stroke="#103a37" stroke-width="2"/>
+                    <path d="M26 92 L18 96 L26 99" fill="#ffab62" stroke="#103a37" stroke-width="2"/>
+                  </g>
+                  <!-- Left Dumbbell -->
+                  <g class="prop prop-dumbbell">
+                    <rect x="34" y="92" width="18" height="5" rx="2" fill="#64748b"/>
+                    <rect x="30" y="86" width="6" height="17" rx="2" fill="#103a37"/>
+                    <rect x="50" y="86" width="6" height="17" rx="2" fill="#103a37"/>
+                  </g>
+                </g>
+
+                <!-- Right Arm -->
+                <g class="pip-arm-r">
+                  <rect x="118" y="98" width="18" height="12" rx="6" fill="#52c4eb" stroke="#103a37" stroke-width="2.4"/>
+                  <!-- Right Dumbbell -->
+                  <g class="prop prop-dumbbell">
+                    <rect x="128" y="92" width="18" height="5" rx="2" fill="#64748b"/>
+                    <rect x="124" y="86" width="6" height="17" rx="2" fill="#103a37"/>
+                    <rect x="144" y="86" width="6" height="17" rx="2" fill="#103a37"/>
+                  </g>
+                  <!-- Coffee Mug -->
+                  <g class="prop prop-coffee">
+                    <rect x="126" y="82" width="16" height="18" rx="4" fill="#fffdf4" stroke="#103a37" stroke-width="2"/>
+                    <path d="M142 86 C148 86 148 96 142 96" fill="none" stroke="#103a37" stroke-width="2"/>
+                    <path class="steam" d="M131 79 C129 73 133 71 131 66" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                    <path class="steam" d="M137 78 C135 72 139 70 137 65" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" style="animation-delay:0.5s"/>
+                  </g>
+                </g>
+
+                <!-- Crossed Arms (phone) -->
+                <g class="pip-arms-cross">
+                  <path d="M58 106 L122 112 M122 106 L58 112" stroke="#103a37" stroke-width="11" stroke-linecap="round"/>
+                  <path d="M58 106 L122 112 M122 106 L58 112" stroke="#52c4eb" stroke-width="6.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Pointing finger (caught) -->
+                <g class="pip-point">
+                  <line x1="120" y1="100" x2="152" y2="86" stroke="#103a37" stroke-width="9" stroke-linecap="round"/>
+                  <line x1="120" y1="100" x2="152" y2="86" stroke="#ffab62" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Book (reading) -->
+                <g class="prop prop-read">
+                  <rect x="64" y="102" width="52" height="24" rx="4" fill="#ffab62" stroke="#103a37" stroke-width="2.2"/>
+                  <line x1="90" y1="102" x2="90" y2="126" stroke="#103a37" stroke-width="2"/>
+                  <line x1="70" y1="110" x2="84" y2="110" stroke="#fffef7" stroke-width="2"/>
+                  <line x1="96" y1="110" x2="110" y2="110" stroke="#fffef7" stroke-width="2"/>
+                </g>
+
+                <!-- Bell (asleep) -->
+                <g class="prop prop-bell">
+                  <path d="M32 96 C32 82 52 82 52 96 Z" fill="#ffd481" stroke="#103a37" stroke-width="2.4"/>
+                  <circle cx="42" cy="99" r="3" fill="#103a37"/>
+                  <line x1="42" y1="80" x2="42" y2="75" stroke="#103a37" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Magnifying glass (away) -->
+                <g class="prop prop-glass">
+                  <circle cx="48" cy="92" r="11" fill="#bdeaff" fill-opacity="0.7" stroke="#103a37" stroke-width="2.6"/>
+                  <line x1="56" y1="100" x2="66" y2="112" stroke="#103a37" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Head -->
+                <g class="pip-head">
+                  <!-- Cat Ears -->
+                  <polygon points="58,60 54,32 76,46" fill="#5b9db8" stroke="#1e3d3a" stroke-width="2.6" stroke-linejoin="round"/>
+                  <polygon points="62,56 59,40 72,48" fill="#e0a496"/>
+                  <polygon points="118,60 122,32 100,46" fill="#5b9db8" stroke="#1e3d3a" stroke-width="2.6" stroke-linejoin="round"/>
+                  <polygon points="114,56 117,40 104,48" fill="#e0a496"/>
+                  <circle cx="88" cy="76" r="34" fill="#78b2c9" stroke="#1e3d3a" stroke-width="2.8"/>
+                  <!-- Muzzle -->
+                  <ellipse cx="88" cy="90" rx="22" ry="14" fill="#f0dfc8" stroke="#1e3d3a" stroke-width="2.2"/>
+                  <!-- Whiskers -->
+                  <g stroke="#1e3d3a" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
+                    <line x1="48" y1="84" x2="66" y2="87"/>
+                    <line x1="48" y1="92" x2="66" y2="91"/>
+                    <line x1="128" y1="84" x2="110" y2="87"/>
+                    <line x1="128" y1="92" x2="110" y2="91"/>
+                  </g>
+                  <!-- Cat Nose -->
+                  <polygon points="83,82 93,82 88,88" fill="#c45c6b" stroke="#1e3d3a" stroke-width="1.2" stroke-linejoin="round"/>
+                  <!-- Eyes -->
+                  <circle cx="72" cy="76" r="4.5" fill="#1e3d3a"/>
+                  <circle cx="104" cy="76" r="4.5" fill="#1e3d3a"/>
+                  <circle cx="73.5" cy="74.5" r="1.6" fill="#fff"/>
+                  <circle cx="105.5" cy="74.5" r="1.6" fill="#fff"/>
+                  <!-- Glare eyebrows -->
+                  <path class="pip-eyebrow-glare" d="M64 68 L78 73 M112 68 L98 73" stroke="#1e3d3a" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Rosy cheeks -->
+                  <ellipse cx="64" cy="88" rx="4.5" ry="2.8" fill="#e0a496" opacity="0.65"/>
+                  <ellipse cx="112" cy="88" rx="4.5" ry="2.8" fill="#e0a496" opacity="0.65"/>
+                  <!-- Mouth (idle vs talking) -->
+                  <path class="pip-mouth-idle" d="M81 94 Q84.5 99 88 94 Q91.5 99 95 94" fill="none" stroke="#1e3d3a" stroke-width="2.2" stroke-linecap="round"/>
+                  <ellipse class="pip-mouth-talk" cx="88" cy="96" rx="6" ry="5" fill="#c45c6b" stroke="#1e3d3a" stroke-width="2"/>
+                  <!-- Inventor Goggles -->
+                  <line x1="56" y1="54" x2="120" y2="54" stroke="#1e3d3a" stroke-width="5"/>
+                  <circle cx="74" cy="54" r="12" fill="#e8c980" stroke="#1e3d3a" stroke-width="2.6"/>
+                  <circle cx="74" cy="54" r="7.5" fill="#b5d9e8" stroke="#1e3d3a" stroke-width="1.8"/>
+                  <circle cx="102" cy="54" r="12" fill="#e8c980" stroke="#1e3d3a" stroke-width="2.6"/>
+                  <circle cx="102" cy="54" r="7.5" fill="#b5d9e8" stroke="#1e3d3a" stroke-width="1.8"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="pip-message">
+            <div class="voice-status mono">
+              <img src="assets/e4a7d312efa479d9.svg" alt="" width="14" height="14">
+              <span>Pip is on watch</span>
+            </div>
+            <div class="speech-bubble" role="status">
+              <p id="headline" class="speech-headline">Eyes on the prize!</p>
+              <p id="msg" class="speech-sub">Press start and allow the camera.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timer-card">
+          <div class="card-header">
+            <div class="timer-title">
+              <img class="ico-adapt" src="assets/705c1249d2bc179b.svg" alt="" width="17" height="17">
+              <span>Focus timer</span>
+            </div>
+            <div id="mode-pill" class="status-pill mono" style="font-size:10px">Focus mode</div>
+          </div>
+
+          <div class="countdown-box">
+            <div id="time">25:00</div>
+            <p id="label">focus time left</p>
+            <div class="timer-progress">
+              <div id="progress-fill" class="timer-fill"></div>
+            </div>
+          </div>
+
+          <div class="session-settings">
+            <div class="setting-field">
+              <label for="work">Focus minutes</label>
+              <div class="input-wrap">
+                <input id="work" type="number" value="25" min="0.1" step="any">
+                <span>min</span>
+              </div>
+            </div>
+            <div class="setting-field">
+              <label for="rest">Break minutes</label>
+              <div class="input-wrap">
+                <input id="rest" type="number" value="5" min="0.1" step="any">
+                <span>min</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sound-row">
+            <div class="sound-label">
+              <img class="ico-adapt" src="assets/2c01d66aed7e148b.svg" alt="" width="15" height="15">
+              <span>Background sound</span>
+            </div>
+            <div class="sound-options" role="group" aria-label="Background sound">
+              <button type="button" class="sound-btn active" data-sound="">Off</button>
+              <button type="button" class="sound-btn" data-sound="rain">Rain</button>
+              <button type="button" class="sound-btn" data-sound="ocean">Ocean</button>
+            </div>
+          </div>
+
+          <button id="btn" type="button">
+            <img src="assets/df841243aad87c18.svg" alt="" width="17" height="17">
+            <span id="btn-text">Start studying</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="session-history">
+      <!-- Wall of Shame -->
+      <article id="shame" class="card card-sm">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="icon-badge snap">
+              <img class="ico-adapt" src="assets/4dcc2f25f2a58e00.svg" alt="" width="17" height="17">
+            </div>
+            <h3 class="card-title">Wall of Shame</h3>
+          </div>
+          <span class="card-meta mono">Local only</span>
+        </div>
+
+        <div id="wall" class="corkboard">
+          <figure class="polaroid">
+            <img src="assets/7cbb3760619cc32a.png" alt="Sample power nap snapshot">
+            <figcaption>Power nap</figcaption>
+            <span class="snap-time mono">10:14</span>
+          </figure>
+          <figure class="polaroid">
+            <img src="assets/3bae7b7f35c64a24.png" alt="Sample phone sneaking snapshot">
+            <figcaption>Phone sneaking</figcaption>
+            <span class="snap-time mono">10:32</span>
+          </figure>
+          <figure class="polaroid">
+            <img src="assets/78c6fefd4e5f66d5.png" alt="Sample desk escape snapshot">
+            <figcaption>Desk escape</figcaption>
+            <span class="snap-time mono">10:48</span>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Report card -->
+      <article id="report" class="card card-sm">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="icon-badge chart">
+              <img class="ico-adapt" src="assets/650d0e5a7d026cf8.svg" alt="" width="17" height="17">
+            </div>
+            <h3 class="card-title">Report card</h3>
+          </div>
+          <span class="card-meta mono">Today</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-row">
+            <span class="metric-label"><img class="ico-adapt" src="assets/af1b5777f743f840.svg" alt="" width="14" height="14">Pomodoros done</span>
+            <span id="stat-rounds" class="metric-value">0</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label"><img class="ico-adapt" src="assets/41833cba6740342d.svg" alt="" width="14" height="14">Focused time</span>
+            <span id="stat-focus" class="metric-value">0 m</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label"><img class="ico-adapt" src="assets/feab6bf12acbea70.svg" alt="" width="14" height="14">Naps</span>
+            <span id="stat-naps" class="metric-value">0</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label"><img class="ico-adapt" src="assets/c184e13344b04a33.svg" alt="" width="14" height="14">Phone grabs</span>
+            <span id="stat-phones" class="metric-value">0</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label"><img class="ico-adapt" src="assets/45e664b74411dd32.svg" alt="" width="14" height="14">Times away</span>
+            <span id="stat-breaks" class="metric-value">0</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="workshop-footer mono">
+      <div class="footer-sig">
+        <img class="ico-adapt" src="assets/421531d07154f8f9.svg" alt="" width="13" height="13">
+        <span>Built for curious humans</span>
+      </div>
+      <span>PIP LABS  /  STUDY GADGETS DIVISION</span>
+    </footer>
+  </main>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+
+/* Theme switcher with persistence */
+const THEME_KEY = "wakey-theme";
+const MODE_KEY = "wakey-mode";
+function applyTheme(name) {
+  document.documentElement.dataset.theme = name;
+  document.querySelectorAll(".theme-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.setTheme === name);
+  });
+  try { localStorage.setItem(THEME_KEY, name); } catch {}
+}
+function applyMode(mode) {
+  document.documentElement.dataset.mode = mode;
+  const toggle = $("mode-toggle");
+  if (toggle) {
+    toggle.textContent = mode === "dark" ? "☀️" : "🌙";
+    toggle.title = mode === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  }
+  try { localStorage.setItem(MODE_KEY, mode); } catch {}
+}
+const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
+if (savedTheme) applyTheme(savedTheme);
+const savedMode = (() => { try { return localStorage.getItem(MODE_KEY); } catch { return null; } })();
+applyMode(savedMode || "light");
+document.querySelectorAll(".theme-btn").forEach(btn => {
+  btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+});
+$("mode-toggle")?.addEventListener("click", () => {
+  const next = document.documentElement.dataset.mode === "dark" ? "light" : "dark";
+  applyMode(next);
+});
+
+/* Background sound segmented toggle */
+let soundKind = "";
+document.querySelectorAll(".sound-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    soundKind = btn.dataset.sound;
+    document.querySelectorAll(".sound-btn").forEach(b => b.classList.toggle("active", b === btn));
+    ambient();
+  });
+});
+
+/* Study buddy & MediaPipe logic */
+const CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MODELS = "https://storage.googleapis.com/mediapipe-models/";
+const STATES = {
+  focused: ["Eyes on the prize!", "Nice focus, Nobita. Keep it up!", "Focused", "Focus detected"],
+  asleep:  ["WAKE UP, NOBITA!", "Your textbook is not a pillow.", "Sleeping", "Eyes closed!"],
+  phone:   ["Put that phone down!", "The reels can survive without you.", "Phone!", "Phone detected"],
+  away:    ["Where did you go?", "Timer paused until you’re back.", "Away", "No face detected"]
+};
+let face, objects, stream, timer, audio, s, totalPhase = 25 * 60000;
+
+async function load() {
+  if (face && objects) return;
+  const { FilesetResolver, FaceLandmarker, ObjectDetector } = await import(CDN + "/vision_bundle.mjs");
+  const files = await FilesetResolver.forVisionTasks(CDN + "/wasm");
+  face = await FaceLandmarker.createFromOptions(files, {
+    baseOptions: { modelAssetPath: MODELS + "face_landmarker/face_landmarker/float16/1/face_landmarker.task" },
+    runningMode: "VIDEO", outputFaceBlendshapes: true
+  });
+  objects = await ObjectDetector.createFromOptions(files, {
+    baseOptions: { modelAssetPath: MODELS + "object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite" },
+    runningMode: "VIDEO", scoreThreshold: 0.4, categoryAllowlist: ["cell phone"]
+  });
+}
+
+let music, talking = false, lastFetch = -1e9, currentAudio = null;
+const ttsCache = new Map();
+function getBackupRoast(state, focusMins) {
+  const options = state === "phone"
+    ? [
+        "Ah yes, the famous syllabus reel. Very educational.",
+        `${focusMins} whole ${focusMins === 1 ? "minute" : "minutes"} of focus? Someone call the newspapers.`
+      ]
+    : [
+        "Wow, studying with your eyes closed. Truly groundbreaking.",
+        "Don't mind me. I'll just learn the chapter for you."
+      ];
+  return options[Math.floor(Math.random() * options.length)];
+}
+
+const FOCUS_ACTIVITIES = ["water", "pushup", "dumbbell", "read"];
+let focusActIdx = 0;
+function setPipState(state) {
+  const room = $("pip-room");
+  if (!room) return;
+  if (state === "focused") {
+    room.dataset.pipState = FOCUS_ACTIVITIES[focusActIdx];
+  } else if (state === "break") {
+    room.dataset.pipState = "coffee";
+  } else if (state === "idle") {
+    room.dataset.pipState = "wave";
+  } else {
+    room.dataset.pipState = state;
+  }
+}
+setInterval(() => {
+  if (s && !s.onBreak && s.state === "focused") {
+    focusActIdx = (focusActIdx + 1) % FOCUS_ACTIVITIES.length;
+    setPipState("focused");
+  }
+}, 40000);
+
+function setTalking(on) {
+  $("pip-room")?.classList.toggle("talking", Boolean(on));
+}
+
+function stopSpeech() {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+  speechSynthesis.cancel();
+  setTalking(false);
+}
+
+function speakFallback(line) {
+  const u = new SpeechSynthesisUtterance(line);
+  u.volume = 1; u.pitch = 1.2;
+  u.onstart = () => setTalking(true);
+  u.onend = () => setTalking(false);
+  u.onerror = () => setTalking(false);
+  speechSynthesis.speak(u);
+}
+
+async function speakGroq(line) {
+  const ttsInput = `[sarcastic] ${line}`.slice(0, 199);
+  let audioUrl = ttsCache.get(ttsInput);
+  if (!audioUrl) {
+    const r = await fetch(`/api/speak?text=${encodeURIComponent(ttsInput)}`, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error(`TTS HTTP ${r.status}`);
+    const blob = await r.blob();
+    audioUrl = URL.createObjectURL(blob);
+    ttsCache.set(ttsInput, audioUrl);
+  }
+  if (!music) return; // alarm stopped while fetching
+  const a = new Audio(audioUrl);
+  currentAudio = a;
+  a.onplay = () => setTalking(true);
+  a.onended = () => { if (currentAudio === a) currentAudio = null; setTalking(false); };
+  a.onerror = () => { if (currentAudio === a) currentAudio = null; setTalking(false); };
+  await a.play();
+}
+
+async function say() {
+  if (talking || currentAudio || speechSynthesis.speaking) return;
+  talking = true;
+  const state = s.state === "phone" ? "phone" : "asleep";
+  const focusMins = Math.floor(s.focus / 60000);
+  let line = getBackupRoast(state, focusMins);
+  if (performance.now() - lastFetch > 10000) {
+    lastFetch = performance.now();
+    try {
+      const r = await fetch(`/api/roast?state=${state}&mins=${focusMins}`, { signal: AbortSignal.timeout(3000) });
+      if (r.ok) { line = (await r.json()).roast || line; }
+    } catch (e) { console.warn("Using a backup roast", e); }
+  }
+  $("msg").textContent = line;
+  if (music) {
+    try {
+      await speakGroq(line);
+    } catch (e) {
+      console.warn("Falling back to browser voice", e);
+      if (music) speakFallback(line);
+    }
+  }
+  talking = false;
+}
+
+function alarm(on) {
+  if (amb) amb.out.gain.value = on ? 0 : 1;
+  if (on === Boolean(music)) return;
+  if (on) { music = setInterval(say, 1500); say(); }
+  else { clearInterval(music); music = null; stopSpeech(); }
+}
+
+let amb;
+function ambient() {
+  amb?.nodes.forEach(n => n.stop());
+  amb?.out.disconnect();
+  amb = null;
+  if (!soundKind || !timer) return;
+  const buf = audio.createBuffer(1, audio.sampleRate * 4, audio.sampleRate);
+  buf.getChannelData(0).forEach((_, i, d) => d[i] = Math.random() * 2 - 1);
+  const src = audio.createBufferSource(); src.buffer = buf; src.loop = true;
+  const filter = audio.createBiquadFilter(); filter.type = "lowpass";
+  filter.frequency.value = soundKind === "rain" ? 3500 : 500;
+  const level = audio.createGain(); level.gain.value = soundKind === "rain" ? 0.12 : 0.3;
+  const out = audio.createGain();
+  src.connect(filter).connect(level).connect(out).connect(audio.destination);
+  const nodes = [src];
+  if (soundKind === "ocean") {
+    const lfo = audio.createOscillator(), depth = audio.createGain();
+    lfo.frequency.value = 0.12; depth.gain.value = 0.22;
+    lfo.connect(depth).connect(level.gain);
+    nodes.push(lfo);
+  }
+  nodes.forEach(n => n.start());
+  amb = { nodes, out };
+}
+
+const clock = ms => [ms / 60000, ms / 1000 % 60].map(n => String(Math.floor(n)).padStart(2, "0")).join(":");
+const mins = (id, d) => (Number($(id).value) > 0 ? Number($(id).value) : d) * 60000;
+
+function updateReport() {
+  if (!s) return;
+  $("stat-rounds").textContent = s.rounds;
+  $("stat-focus").textContent = `${Math.floor(s.focus / 60000)} m`;
+  $("stat-naps").textContent = s.naps;
+  $("stat-phones").textContent = s.phones;
+  $("stat-breaks").textContent = s.breaks;
+}
+
+function updateProgress() {
+  const pct = totalPhase > 0 ? Math.max(0, Math.min(100, (s.left / totalPhase) * 100)) : 0;
+  $("progress-fill").style.width = `${pct}%`;
+}
+
+function chime() {
+  [523, 784, 1047].forEach((f, i) => {
+    const o = audio.createOscillator();
+    o.frequency.value = f; o.connect(audio.destination);
+    o.start(audio.currentTime + i * 0.2); o.stop(audio.currentTime + i * 0.2 + 0.18);
+  });
+}
+
+function phase(onBreak) {
+  s.onBreak = onBreak;
+  totalPhase = onBreak ? mins("rest", 5) : mins("work", 25);
+  s.left = totalPhase;
+  s.state = ""; s.closedSince = null; s.faceSeen = performance.now(); s.phoneSeen = -1e9;
+  alarm(false); chime();
+  $("cam").classList.remove("bad");
+  $("status-pill").classList.remove("bad");
+  $("detect-pill").classList.remove("bad");
+  $("mode-pill").textContent = onBreak ? "Break mode" : "Focus mode";
+  $("label").textContent = onBreak ? "break time left" : "focus time left";
+  $("time").textContent = clock(s.left);
+  updateProgress();
+  if (onBreak) {
+    setPipState("break");
+    $("headline").textContent = "Break time!";
+    $("msg").textContent = "Stretch, hydrate — phone allowed.";
+    $("status-text").textContent = "On break";
+    $("detect-text").textContent = "Break mode";
+  } else {
+    setPipState("focused");
+  }
+}
+
+function snap(state) {
+  const v = $("video"), c = document.createElement("canvas");
+  c.width = 320; c.height = Math.round(320 * (v.videoHeight || 240) / (v.videoWidth || 320));
+  const x = c.getContext("2d");
+  x.translate(c.width, 0); x.scale(-1, 1);
+  x.drawImage(v, 0, 0, c.width, c.height);
+  const fig = document.createElement("figure");
+  fig.className = "polaroid";
+  const img = new Image();
+  img.src = c.toDataURL("image/jpeg", 0.8);
+  img.alt = state === "phone" ? "Caught on the phone" : "Caught sleeping";
+  const cap = document.createElement("figcaption");
+  cap.textContent = state === "phone" ? "Phone sneaking" : "Power nap";
+  const tm = document.createElement("span");
+  tm.className = "snap-time mono";
+  tm.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  fig.append(img, cap, tm);
+  $("wall").prepend(fig);
+}
+
+function tick() {
+  const video = $("video");
+  if (video.readyState < 2) return;
+  const now = performance.now(), dt = Math.min(now - s.last, 1000);
+  s.last = now;
+  if (s.onBreak) {
+    s.left -= dt;
+    $("time").textContent = clock(Math.max(s.left, 0));
+    updateProgress();
+    if (s.left <= 0) phase(false);
+    return;
+  }
+
+  const result = face.detectForVideo(video, now);
+  const shapes = result.faceBlendshapes?.[0]?.categories;
+  if (shapes) s.faceSeen = now;
+  const score = name => shapes?.find(c => c.categoryName === name)?.score ?? 0;
+  const closed = score("eyeBlinkLeft") > 0.5 && score("eyeBlinkRight") > 0.5;
+  s.closedSince = closed ? (s.closedSince ?? now) : null;
+
+  if (s.count++ % 4 === 0 && objects.detectForVideo(video, now).detections.length) s.phoneSeen = now;
+
+  let state = now - s.phoneSeen < 1200 ? "phone"
+    : now - s.faceSeen > 2000 ? "away"
+    : closed && now - s.closedSince > 2500 ? "asleep"
+    : "focused";
+  if (state === "away" && s.state === "asleep") state = "asleep";
+
+  if (state !== s.state) {
+    if (state === "asleep") { s.naps++; snap(state); }
+    if (state === "phone") { s.phones++; snap(state); }
+    if (state === "away") s.breaks++;
+    s.state = state;
+    setPipState(state);
+    const [head, msg, pill, detect] = STATES[state];
+    $("headline").textContent = head;
+    $("msg").textContent = msg;
+    $("status-text").textContent = pill;
+    $("detect-text").textContent = detect;
+    const isBad = state !== "focused";
+    $("cam").classList.toggle("bad", isBad);
+    $("status-pill").classList.toggle("bad", isBad);
+    $("detect-pill").classList.toggle("bad", isBad);
+    updateReport();
+  }
+  if (state === "focused") { s.focus += dt; s.left -= dt; }
+  alarm(state === "asleep" || state === "phone");
+  $("time").textContent = clock(Math.max(s.left, 0));
+  updateProgress();
+  if (s.count % 20 === 0) updateReport();
+  if (s.left <= 0) { s.rounds++; updateReport(); phase(true); }
+}
+
+async function start() {
+  const btn = $("btn");
+  btn.disabled = true;
+  $("wall").replaceChildren();
+  $("headline").textContent = "Waking up Pip…";
+  $("msg").textContent = "Loading on-device focus sensors.";
+  try {
+    audio ??= new AudioContext();
+    speechSynthesis.speak(new SpeechSynthesisUtterance("Study time!"));
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    $("video").srcObject = stream;
+    $("cam").classList.add("live");
+    $("live-text").textContent = "LIVE";
+    await load();
+    const now = performance.now();
+    s = { last: now, faceSeen: now, phoneSeen: -1e9, count: 0, focus: 0, naps: 0, phones: 0, breaks: 0, rounds: 0, state: "" };
+    updateReport();
+    phase(false);
+    timer = setInterval(tick, 120);
+    ambient();
+    $("btn-text").textContent = "End session";
+  } catch (e) {
+    console.error(e);
+    stream?.getTracks().forEach(t => t.stop());
+    stream = null;
+    $("cam").classList.remove("live");
+    $("live-text").textContent = "READY";
+    $("headline").textContent = "Couldn’t start";
+    $("msg").textContent = "Allow the camera, check your internet, and try again.";
+  }
+  btn.disabled = false;
+}
+
+function end() {
+  clearInterval(timer); timer = null;
+  alarm(false);
+  ambient();
+  stream?.getTracks().forEach(t => t.stop());
+  stream = null;
+  $("cam").classList.remove("live", "bad");
+  $("status-pill").classList.remove("bad");
+  $("detect-pill").classList.remove("bad");
+  $("live-text").textContent = "READY";
+  $("status-text").textContent = "Idle";
+  $("detect-text").textContent = "Camera stopped";
+  $("headline").textContent = "Session complete!";
+  $("msg").textContent = "Check your report card below.";
+  $("btn-text").textContent = "Start studying";
+  setPipState("idle");
+  setTalking(false);
+  updateReport();
+}
+
+$("btn").onclick = () => timer ? end() : start();
+</script>
+</body>
+</html>
