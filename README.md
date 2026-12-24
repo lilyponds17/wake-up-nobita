@@ -2,7 +2,7 @@
 
 A study buddy that catches you sleeping or scrolling, roasts you out loud and keeps the evidence.
 
-**Live demo:** ADD-YOUR-LINK
+**Live demo:** https://wakeupnobita.vercel.app/ 
 
 ## The problem
 
